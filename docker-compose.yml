@@ -1,0 +1,33 @@
+services:
+  tomcat-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tomcat-server
+    ports:
+      - "8080:8080" # Sitio 1 HTTP
+      - "8081:8081" # Sitio 2 HTTP
+      - "8443:8443" # HTTPS
+      - "8009:8009" # AJP
+    volumes:
+      - ./logs:/opt/tomcat/logs
+      - ./config/server.xml:/opt/tomcat/conf/server.xml
+      - ./config/tomcat-users.xml:/opt/tomcat/conf/tomcat-users.xml
+      - ./config/context.xml:/opt/tomcat/conf/context.xml
+      - ./certs:/opt/tomcat/certs
+    environment:
+      - JAVA_OPTS=-Xms512m -Xmx1024m -XX:+UseG1GC
+      - TZ=Europe/Madrid
+    networks:
+      - tomcat-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  tomcat-network:
+    driver: bridge

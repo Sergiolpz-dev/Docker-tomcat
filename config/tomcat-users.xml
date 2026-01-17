@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tomcat-users xmlns="http://tomcat.apache.org/xml"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
+    version="1.0">
+
+    <!-- Roles -->
+    <role rolename="manager-gui" />
+    <role rolename="manager-script" />
+    <role rolename="manager-jmx" />
+    <role rolename="manager-status" />
+    <role rolename="admin-gui" />
+    <role rolename="admin-script" />
+
+    <!-- Usuario Administrador -->
+    <user username="admin"
+        password="admin123"
+        roles="manager-gui,admin-gui,manager-script,manager-jmx,manager-status" />
+
+    <!-- Usuario para Despliegues -->
+    <user username="deployer"
+        password="deploy123"
+        roles="manager-script,manager-jmx" />
+
+    <!-- Usuario Solo Lectura -->
+    <user username="viewer"
+        password="view123"
+        roles="manager-gui,manager-status" />
+
+</tomcat-users>
